@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/readme-header.svg" width="100%" alt="DSH Redis — 在 DeepSeek Harness 中查看 Redis 和使用 AI 读写">
+  <img src="assets/readme/readme-header.svg" width="100%" alt="DSH Redis — 在 DeepSeek Harness 中查看 Redis 和使用 AI 读写">
 </p>
 
 # DSH Redis
@@ -14,16 +14,16 @@
 
 [安装](#安装与更新) · [开始使用](#开始使用) · [对话中使用](#对话中使用) · [功能](#功能) · [环境要求](#环境要求) · [使用边界](#数据与边界) · [常见问题](#常见问题)
 
-[![Hash 表格与同屏字段、值预览](docs/screenshots/hash-workbench-dark.jpg)](docs/screenshots/hash-workbench-dark.jpg)
+[![Hash 表格与同屏字段、值预览](assets/readme/hash-workbench-dark.jpg)](assets/readme/hash-workbench-dark.jpg)
 
-*截图记录于 2026-10-19，宿主为 DSH Web `0.2.0-rc.2`，使用隔离测试数据。复用已验收的六类型查看器截图，不冒充本次文档修订重新执行的验收。[截图来源说明](docs/screenshots/README.md)。*
+*截图记录于 2026-10-19，宿主为 DSH Web `0.2.0-rc.2`，使用隔离测试数据。复用已验收的六类型查看器截图，不冒充本次文档修订重新执行的验收。*
 
 - **连接与整理**：连接单机 Redis，支持 ACL、TLS 和命名连接资料。
 - **浏览数据**：通过目录树或列表查看 DB 和 Key，浏览 String、Hash、List、Set、ZSet 和 Stream。
 - **对话中操作**：围绕指定 Key 或当前选中项提问、查找数据、查看诊断信息和执行支持的更新。
 - **适应工作习惯**：在侧栏或展开工作区中操作，切换明暗主题和中英文界面。
 
-![手动连接 Redis，浏览 DB 和 Key，查看选中行，再在同一 DSH 对话里提问](docs/screenshots/readme-flow.svg)
+![手动连接 Redis，浏览 DB 和 Key，查看选中行，再在同一 DSH 对话里提问](assets/readme/readme-flow.svg)
 
 ## 安装与更新
 
@@ -46,7 +46,7 @@ dsh plugin --profile web add $packageForInstall
 dsh plugin --profile web list dsh-redis
 ```
 
-打包命令会执行类型检查、构建和测试。profile 引用该归档期间请保留文件；需要时重启同一个 DSH profile。此前的 [0.1.0 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.0) 面向 DSH 0.2.0-rc.2，不适用于 0.2.2-rc.1。环境准备、界面安装、更新回退及清理见[完整安装指南](docs/INSTALLATION.zh.md)。
+打包命令会执行类型检查、构建和测试。profile 引用该归档期间请保留文件；需要时重启同一个 DSH profile。此前的 [0.1.0 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.0) 面向 DSH 0.2.0-rc.2，不适用于 0.2.2-rc.1。
 
 ## 开始使用
 
@@ -100,7 +100,7 @@ dsh plugin --profile web list dsh-redis
 
 窄栏中的 Stream 同样通过选行直接查看：
 
-![DSH 窄侧栏中的 Stream 消息与字段详情](docs/screenshots/stream-sidebar-dark.jpg)
+![DSH 窄侧栏中的 Stream 消息与字段详情](assets/readme/stream-sidebar-dark.jpg)
 
 *截图记录于 2026-10-19，使用隔离测试数据，Redis 侧栏宽约 464 px；周围 DSH 工作区属于原生截图的一部分。*
 
@@ -126,7 +126,7 @@ Desktop、macOS、Linux 尚未验收。Node.js 声明范围也不等于范围内
 | `redis_viewer_prepare_write` / `redis_viewer_execute_write` | 准备并执行已启用的受控 String 或 Hash 字段替换 |
 | `redis_viewer_write_status` | 查询当前对话中仍保留的操作结果 |
 
-开发版还注册了有界 Hash 筛选、内存/慢日志/服务器/客户端/消费组诊断、RedisJSON 路径、TimeSeries 样本、Bitmap 位范围及 GEO 坐标/距离读取，以及连接资料和界面工具。用户明确要求时可在本地保存经过字段限制的诊断采样。读取工具目录、参数与限制见随包的 [AI 读取说明](docs/AI_READ_USAGE.md)；这些新增能力不代表旧版 v0.1.0 Release 已包含。
+开发版还注册了有界 Hash 筛选、内存/慢日志/服务器/客户端/消费组诊断、RedisJSON 路径、TimeSeries 样本、Bitmap 位范围及 GEO 坐标/距离读取，以及连接资料和界面工具。用户明确要求时可在本地保存经过字段限制的诊断采样。这些新增能力不代表旧版 v0.1.0 Release 已包含。
 
 名称搜索和 Hash 筛选的首批，以及 AI 应用已保存的 MATCH 预设，都需要 DSH 原生范围确认，显示服务器、DB 与实际查询条件。宿主同时要求询问时，一次提示显示两项确认内容。同条件续页沿用该查询，已知 Key 的直接读取不需要这项扫描确认。拒绝或取消会停止查询。`SCAN MATCH` 仍可能遍历当前 DB 整个键空间，结果不是一致性快照。
 
@@ -140,7 +140,7 @@ Desktop、macOS、Linux 尚未验收。Node.js 声明范围也不等于范围内
 
 资料保存在 `<DSH_HOME>/profiles/<profile>/data/dsh-redis/connections.json`，包含名称、分组、地址、端口、用户名、TLS/CA，**不含密码**。资料在同一个 DSH profile 内共用，网络连接与选择按对话隔离；重新连接不会自动恢复以前的 DB 或 Key。
 
-AI 工具输出会进入 DSH 对话记录，并可能发送到该对话配置的模型服务。选择 Key 不会自动把整个 DB 发送给模型。卸载插件会保留资料，也不会清除对话历史；[清理说明](docs/INSTALLATION.zh.md#停用卸载与清理资料)区分了这些操作。
+AI 工具输出会进入 DSH 对话记录，并可能发送到该对话配置的模型服务。选择 Key 不会自动把整个 DB 发送给模型。卸载插件会保留资料，也不会清除对话历史。
 
 Key 列表最多缓存 5,000 个 Key 或 2 MiB 编码结果。每轮自动扫描最多启动 1,000 批，或在 60 秒到期后不再启动下一批；暂停后可手动继续。达到缓存上限并丢弃批尾时需缩小筛选范围并重新扫描。筛选或中断的结果不代表完整 DB，Redis `SCAN` 在数据并发变化时也不提供一致性快照。AI 返回预算为 64 KiB；String 默认窗口及部分集合值前缀为 4,096 字节。扫描完成与值是否截断分别表达，扫描完成不代表每个值都已完整读取。
 
@@ -152,7 +152,7 @@ DSH 会话历史可以保留完整提案，包括准备工具结果和执行工�
 
 ## 验证记录
 
-项目已在独立 DSH profile 和隔离 Redis 环境中验证。测试环境与覆盖范围见 [DSH 验证记录](docs/verification/dsh-0.2.2-rc.1-2026-11-12.md)和[操作测试记录](docs/verification/ai-write-mvp-2026-11-11.md)。
+项目已在独立 DSH profile 和隔离 Redis 环境中验证。
 
 原生联调曾出现一次样式节点缺失、图标放大，刷新后恢复，根因仍未定位。
 
@@ -164,7 +164,7 @@ DSH 会话历史可以保留完整提案，包括准备工具结果和执行工�
 dsh plugin --profile web remove dsh-redis
 ```
 
-需要时重载或重启同一个 profile。卸载会保留连接资料和 DSH 对话历史；[清理已保存资料](docs/INSTALLATION.zh.md#停用卸载与清理资料)是另一个操作。
+需要时重载或重启同一个 profile。卸载会保留连接资料和 DSH 对话历史；清理已保存资料是另一个操作。
 
 ## 常见问题
 
@@ -174,18 +174,14 @@ dsh plugin --profile web remove dsh-redis
 
 **可以安装 GitHub 的 Source code 源码归档吗？**
 
-当前 Git 树不包含 `lib/`，包入口却需要这些构建产物。使用 Release 成品 `.tgz`，或[先构建本地包](docs/INSTALLATION.zh.md#准备成品包)；仅创建源码 tag 不会得到可加载的 Redis 安装包。
+当前 Git 树不包含 `lib/`，包入口却需要这些构建产物。使用 Release 成品 `.tgz`，或按上文构建本地包；仅创建源码 tag 不会得到可加载的 Redis 安装包。
 
 **为什么提示 `cannot resolve profile bundle "dsh-redis"`？**
 
-检查 profile 是否仍指向已经移动、删除的开发目录或归档。在同一个 profile 移除旧来源，再添加核对过的成品包，按要求重载或重启。单独执行依赖 `install` 会沿用原来源。详见[常见安装问题](docs/INSTALLATION.zh.md#常见问题)。
+检查 profile 是否仍指向已经移动、删除的开发目录或归档。在同一个 profile 移除旧来源，再添加核对过的成品包，按要求重载或重启。单独执行依赖 `install` 会沿用原来源。
 
 ## 文档与许可
 
-- [安装、更新与卸载](docs/INSTALLATION.zh.md)
-- [English installation guide](docs/INSTALLATION.md)
-- [版本记录](CHANGELOG.md) · [问题反馈](https://github.com/WhitePlusMS/dsh-redis/issues) · [推广介绍](https://github.com/WhitePlusMS/dsh-redis/blob/main/PROMOTION.md)
-- [开发与维护说明](docs/DEVELOPMENT.md)
-- [截图来源说明](docs/screenshots/README.md)
+- [问题反馈](https://github.com/WhitePlusMS/dsh-redis/issues)
 
-使用 MIT 许可，见 [LICENSE](LICENSE)。第三方来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和[许可目录](licenses/)。这是社区插件，不是 Redis 或 DeepSeek 官方产品。
+使用 MIT 许可，见 [LICENSE](LICENSE)。第三方来源见 [第三方声明](licenses/THIRD_PARTY_NOTICES.txt) 和[许可目录](licenses/)。这是社区插件，不是 Redis 或 DeepSeek 官方产品。

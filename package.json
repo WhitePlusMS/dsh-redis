@@ -120,16 +120,8 @@
     "icon.svg",
     "README.md",
     "README.zh.md",
-    "CHANGELOG.md",
-    "docs/INSTALLATION.md",
-    "docs/INSTALLATION.zh.md",
-    "docs/DEVELOPMENT.md",
-    "docs/AI_READ_USAGE.md",
-    "docs/verification/ai-write-mvp-2026-11-11.md",
-    "docs/verification/dsh-0.2.2-rc.1-2026-11-12.md",
-    "docs/screenshots",
+    "assets/readme",
     "LICENSE",
-    "licenses",
-    "THIRD_PARTY_NOTICES.md"
+    "licenses"
   ]
 }

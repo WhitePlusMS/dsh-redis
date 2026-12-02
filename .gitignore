@@ -12,3 +12,12 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# 本地开发资料不纳入公开仓库
+/.agents/
+/.scratch/
+/docs/
+/CHANGELOG.md
+/PROMOTION.md
+/THIRD_PARTY_NOTICES.md
+/UPDATE_LOG.md

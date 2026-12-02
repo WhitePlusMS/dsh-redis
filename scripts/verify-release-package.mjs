@@ -76,7 +76,7 @@ for (const entry of archiveInfo.files) {
 const lib = await inventory(resolve(root, 'lib'))
 assert.deepEqual(await inventory(resolve(installed, 'lib')), lib, 'Installed lib file set or bytes differ')
 assert.deepEqual(await inventory(resolve(installed, 'licenses')), await inventory(resolve(root, 'licenses')))
-for (const file of ['README.md', 'cordis.patch.yml', 'icon.svg', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) assert.deepEqual(await readFile(resolve(installed, file)), await readFile(resolve(root, file)))
+for (const file of ['README.md', 'cordis.patch.yml', 'icon.svg', 'LICENSE']) assert.deepEqual(await readFile(resolve(installed, file)), await readFile(resolve(root, file)))
 const actualCli = await realpath(process.env.DSH_CLI_ENTRY)
 const runtimeRequire = createRequire(actualCli)
 const hostPeers = [], typeOnlyPeers = []

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/readme-header.svg" width="100%" alt="DSH Redis — Redis browsing and AI access in DeepSeek Harness">
+  <img src="assets/readme/readme-header.svg" width="100%" alt="DSH Redis — Redis browsing and AI access in DeepSeek Harness">
 </p>
 
 # DSH Redis
@@ -14,16 +14,16 @@ Current source **0.1.2** targets **DSH Web 0.2.2-rc.1**. Build and install it wi
 
 [Install](#install-and-update) · [First use](#first-use) · [Work in conversation](#work-in-conversation) · [Features](#features) · [Requirements](#requirements) · [Limits](#data-and-limits) · [FAQ](#faq)
 
-[![Hash table with same-screen field and value previews](docs/screenshots/hash-workbench-dark.jpg)](docs/screenshots/hash-workbench-dark.jpg)
+[![Hash table with same-screen field and value previews](assets/readme/hash-workbench-dark.jpg)](assets/readme/hash-workbench-dark.jpg)
 
-*Recorded on 2026-10-19 in DSH Web `0.2.0-rc.2`, using isolated fixture data. This is an existing six-type viewer capture, not a new acceptance run for this documentation revision. [Screenshot provenance](docs/screenshots/README.md).*
+*Recorded on 2026-10-19 in DSH Web `0.2.0-rc.2`, using isolated fixture data. This is an existing six-type viewer capture, not a new acceptance run for this documentation revision.*
 
 - **Connect and organize:** connect to standalone Redis with ACL and TLS, and save named connection profiles.
 - **Explore your data:** navigate DBs and Keys in a tree or list, then inspect String, Hash, List, Set, ZSet and Stream values.
 - **Work in conversation:** ask about a Key or selection, find matching Keys, inspect diagnostics and make supported updates.
 - **Make the workspace yours:** use the sidebar or expanded view, choose a light or dark theme, and switch between English and Chinese.
 
-![Manually connect Redis, browse DB and Keys, inspect the selected row, then ask in the same DSH conversation](docs/screenshots/readme-flow.svg)
+![Manually connect Redis, browse DB and Keys, inspect the selected row, then ask in the same DSH conversation](assets/readme/readme-flow.svg)
 
 ## Install and update
 
@@ -46,7 +46,7 @@ dsh plugin --profile web add $packageForInstall
 dsh plugin --profile web list dsh-redis
 ```
 
-The pack command runs type checking, build and tests. Keep the archive at that path while the profile references it, and restart the same DSH profile if needed. The earlier [0.1.0 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.0) targets DSH 0.2.0-rc.2; do not use it with 0.2.2-rc.1. See the [installation guide](docs/INSTALLATION.md) for setup, UI installation, updates, rollback and cleanup.
+The pack command runs type checking, build and tests. Keep the archive at that path while the profile references it, and restart the same DSH profile if needed. The earlier [0.1.0 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.0) targets DSH 0.2.0-rc.2; do not use it with 0.2.2-rc.1.
 
 ## First use
 
@@ -100,7 +100,7 @@ For the update example, enable **Plugin info → Enable AI writes** and provide 
 
 The compact Stream layout uses the same row-selection workflow:
 
-![Stream messages and field details in the narrow DSH sidebar](docs/screenshots/stream-sidebar-dark.jpg)
+![Stream messages and field details in the narrow DSH sidebar](assets/readme/stream-sidebar-dark.jpg)
 
 *Recorded on 2026-10-19 with isolated fixture data; the Redis sidebar is approximately 464 px wide. The surrounding DSH workspace is part of the native capture.*
 
@@ -126,7 +126,7 @@ Desktop, macOS and Linux operation have not been verified. The declared Node.js 
 | `redis_viewer_prepare_write` / `redis_viewer_execute_write` | Prepare and execute an enabled, controlled String or Hash-field replacement |
 | `redis_viewer_write_status` | Look up a retained operation result in the same conversation |
 
-The plugin also registers bounded Hash filtering, memory/slow-log/server/client/consumer-group diagnostics, RedisJSON paths, TimeSeries samples, Bitmap ranges and GEO coordinates/distances, plus saved-profile and UI tools. On explicit request it can save a diagnostic sample with restricted fields locally. See the packaged [AI read guide](docs/AI_READ_USAGE.md) for read-tool parameters and limitations. These additions are not part of the historical v0.1.0 Release claim.
+The plugin also registers bounded Hash filtering, memory/slow-log/server/client/consumer-group diagnostics, RedisJSON paths, TimeSeries samples, Bitmap ranges and GEO coordinates/distances, plus saved-profile and UI tools. On explicit request it can save a diagnostic sample with restricted fields locally. These additions are not part of the historical v0.1.0 Release claim.
 
 An initial Key-name search, Hash filter, or AI request to apply a saved MATCH preset requires DSH's native scope confirmation. The prompt shows the server, DB and actual query conditions. If the host also requires approval, DSH presents both in one prompt. Continuation pages retain the same scope. Direct reads of a known Key do not require this scan confirmation. Denial or cancellation stops the query. `SCAN MATCH` can still traverse the current DB's entire keyspace and does not produce a consistent snapshot.
 
@@ -140,7 +140,7 @@ Example requests, rather than recorded model answers: “Read the `status` field
 
 Saved profiles live at `<DSH_HOME>/profiles/<profile>/data/dsh-redis/connections.json`. They contain names/groups, address, port, username and TLS/CA settings, **not passwords**. Profiles are shared within that DSH profile; connections and selections belong to individual conversations. A restarted connection does not automatically restore the previous DB or Key.
 
-AI tool output becomes part of DSH conversation history and may be sent to the model provider configured for that conversation. Selecting a Key does not automatically send the whole DB to the model. Uninstalling retains saved profiles and does not erase conversation history; [cleanup instructions](docs/INSTALLATION.md#disable-uninstall-or-remove-saved-connections) distinguish those operations.
+AI tool output becomes part of DSH conversation history and may be sent to the model provider configured for that conversation. Selecting a Key does not automatically send the whole DB to the model. Uninstalling retains saved profiles and does not erase conversation history.
 
 The Key list caches at most 5,000 Keys or 2 MiB of encoded results. Each automatic scan starts at most 1,000 batches and does not start another batch after 60 seconds; you can continue it manually. If the cache limit causes part of a batch to be dropped, narrow the filter and scan again. A filtered or interrupted scan is not a full DB snapshot, and `SCAN` is not a consistent snapshot during concurrent changes. AI replies have a 64 KiB result budget; the default String window and some collection value prefixes are 4,096 bytes. Completion and value truncation are reported separately.
 
@@ -152,7 +152,7 @@ Not included: a free-form command console, direct RDB/AOF loading, snapshots, de
 
 ## Verification
 
-DSH Web `0.2.2-rc.1` has been exercised with an isolated Redis instance and a separate DSH profile. See the [DSH verification record](docs/verification/dsh-0.2.2-rc.1-2026-11-12.md) and [operation test record](docs/verification/ai-write-mvp-2026-11-11.md) for the tested environment and coverage.
+DSH Web `0.2.2-rc.1` has been exercised with an isolated Redis instance and a separate DSH profile.
 
 A missing style node and oversized icons were observed once during native testing; reloading restored styling. The root cause remains unresolved.
 
@@ -164,7 +164,7 @@ In DSH, uninstall **dsh-redis** from **Plugins**, or stop the target profile as 
 dsh plugin --profile web remove dsh-redis
 ```
 
-Reload/restart that same profile when required. Uninstalling retains saved connection profiles and DSH conversation history; [settings cleanup](docs/INSTALLATION.md#disable-uninstall-or-remove-saved-connections) is a separate operation.
+Reload/restart that same profile when required. Uninstalling retains saved connection profiles and DSH conversation history; settings cleanup is a separate operation.
 
 ## FAQ
 
@@ -174,18 +174,14 @@ Check that the tag and `.tgz` asset exist, and that the DSH Host can reach GitHu
 
 **Can I install GitHub's Source code archive instead?**
 
-The current Git tree omits `lib/`, while the package entry points require it. Use the built Release `.tgz`, or [build a local package](docs/INSTALLATION.md#prepare-a-built-package). A source tag alone does not make a loadable Redis package.
+The current Git tree omits `lib/`, while the package entry points require it. Use the built Release `.tgz`, or build a local package as shown above. A source tag alone does not make a loadable Redis package.
 
 **Why does `cannot resolve profile bundle "dsh-redis"` appear?**
 
-Check whether the profile still points to a moved/deleted development directory or archive. In that same profile, remove the old source and add the verified built package, then reload/restart as required. A plain dependency `install` retains the old source. See [troubleshooting](docs/INSTALLATION.md#troubleshooting).
+Check whether the profile still points to a moved/deleted development directory or archive. In that same profile, remove the old source and add the verified built package, then reload/restart as required. A plain dependency `install` retains the old source.
 
 ## Documentation and license
 
-- [Installation, update and uninstall](docs/INSTALLATION.md)
-- [中文安装、更新与卸载](docs/INSTALLATION.zh.md)
-- [Changelog](CHANGELOG.md) · [Repository issues](https://github.com/WhitePlusMS/dsh-redis/issues) · [Introduction](https://github.com/WhitePlusMS/dsh-redis/blob/main/PROMOTION.md)
-- [Development and maintenance (中文)](docs/DEVELOPMENT.md)
-- [Screenshot provenance](docs/screenshots/README.md)
+- [Repository issues](https://github.com/WhitePlusMS/dsh-redis/issues)
 
-MIT licensed; see [LICENSE](LICENSE). Attributions are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [license directory](licenses/). This is a community plugin, not an official Redis or DeepSeek product.
+MIT licensed; see [LICENSE](LICENSE). Attributions are retained in [third-party notices](licenses/THIRD_PARTY_NOTICES.txt) and the [license directory](licenses/). This is a community plugin, not an official Redis or DeepSeek product.
