@@ -11,6 +11,7 @@ import { RedisRemoteService } from '../src/remote-service.ts'
 
 const browserPath = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium'].find(path => existsSync(path))
 
+// Allow time for the initial Chromium launch and bundle build on hosted runners.
 it.skipIf(browserPath === undefined).each(['hash', 'list'] as const)('commits a %s browser point only after the real Host read', async kind => {
   if (browserPath === undefined) throw new Error('Missing browser')
   const commands: string[] = []
@@ -88,7 +89,7 @@ it.skipIf(browserPath === undefined).each(['hash', 'list'] as const)('commits a 
     expect(commands).toContain(kind === 'hash' ? 'HGET' : 'LRANGE')
     await page.evaluate(() => Reflect.get(window, 'fixture').abort.abort())
   } finally { hostAbort.abort(); ended = true; notify(); await pump; await browser.close(); connections.dispose(); await ctx.fiber.dispose() }
-}, 15000)
+}, 45000)
 
 it.skipIf(browserPath === undefined)('commits only a visible point field, restores rejected selection, and respects a later manual choice', async () => {
   if (browserPath === undefined) throw new Error('Missing browser')

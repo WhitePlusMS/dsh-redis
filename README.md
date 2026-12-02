@@ -12,7 +12,7 @@ English | [简体中文](README.zh.md)
 
 ## Install and update
 
-In DSH Web `0.2.2-rc.1`, open **Plugins → Add plugin**, paste this URL, choose **Install**, then **Enable now**. Open **Redis** in the right sidebar of a conversation.
+In DSH Web `0.2.2-rc.1` or `0.2.2-rc.5`, open **Plugins → Add plugin**, paste this URL, choose **Install**, then **Enable now**. Open **Redis** in the right sidebar of a conversation.
 
 ```text
 https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
@@ -106,7 +106,7 @@ For the update example, enable **Plugin info → Enable AI writes** and provide 
 
 ## Requirements
 
-- **Host:** DSH Web `0.2.2-rc.1`, matching the declared peer dependencies.
+- **Host:** DSH Web `0.2.2-rc.1` or `0.2.2-rc.5`.
 - **Runtime/build:** Node.js `>=24.9.0`; verified locally with Node.js `24.22.1` and pnpm `11.22.0`.
 - **Redis:** a standalone server reachable from the DSH Host. Existing evidence covers isolated Redis `8.2.6` for six types and live Redis `8.10.0` for Hash, rather than an exhaustive version matrix.
 - **Chat:** an available model configured in DSH and permission to use the plugin's tools. Sidebar browsing does not require a separate model API key.

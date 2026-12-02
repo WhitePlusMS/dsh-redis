@@ -12,7 +12,7 @@
 
 ## 安装与更新
 
-适用于 DSH Web `0.2.2-rc.1`。打开 **插件 → 添加插件**，粘贴下面的地址，点击**安装**并选择**立即启用**。回到对话，在右侧栏打开 **Redis**。
+适用于 DSH Web `0.2.2-rc.1` 和 `0.2.2-rc.5`。打开 **插件 → 添加插件**，粘贴下面的地址，点击**安装**并选择**立即启用**。回到对话，在右侧栏打开 **Redis**。
 
 ```text
 https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
@@ -106,7 +106,7 @@ dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/d
 
 ## 环境要求
 
-- **宿主：** DSH Web `0.2.2-rc.1`，与当前包声明的依赖版本一致。
+- **宿主：** DSH Web `0.2.2-rc.1` 或 `0.2.2-rc.5`。
 - **运行与构建：** Node.js `>=24.9.0`；实际使用 Node.js `24.22.1`、pnpm `11.22.0` 验证。
 - **Redis：** Host 能访问的单机服务器。已有 Redis `8.2.6` 六类型隔离验收及 Redis `8.10.0` 真实 Hash 验收，不声明完整的 Redis 版本兼容矩阵。
 - **对话：** DSH 已配置可用模型，并允许使用插件工具。侧栏查看不需要另配模型 API Key。
