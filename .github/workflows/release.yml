@@ -89,8 +89,13 @@ jobs:
   npm:
     needs: release
     if: ${{ !contains(inputs.tag, '-') }}
-    uses: ./.github/workflows/npm.yml
-    with:
-      tag: ${{ inputs.tag }}
-    secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      # Dispatch so both automatic and manual publishing have the npm.yml OIDC identity.
+      - name: Request npm publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: gh workflow run npm.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f "tag=$RELEASE_TAG"
