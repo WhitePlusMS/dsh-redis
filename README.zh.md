@@ -21,7 +21,7 @@ https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
 也可以在 DSH Host 终端执行这一条命令（需要 Node.js 24.9+、DSH CLI 和 pnpm）。
 
 ```powershell
-dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
+dsh plugin --profile web add @whiteplusms/dsh-redis
 ```
 
 <details>

@@ -21,7 +21,7 @@ https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
 Or run one command on the DSH Host with Node.js 24.9+, the DSH CLI and pnpm.
 
 ```powershell
-dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
+dsh plugin --profile web add @whiteplusms/dsh-redis
 ```
 
 <details>
