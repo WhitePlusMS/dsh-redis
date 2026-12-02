@@ -70,7 +70,7 @@ try {
     const proxy = await createReadDelayProxy(fixture.settings)
     let hold = null, child, server, output = '', exited
     try {
-      await sameFiles(resolve(root,'lib'),resolve(home,'profiles/web/node_modules/dsh-redis/lib'))
+      await sameFiles(resolve(root,'lib'),resolve(home,'profiles/web/node_modules/@whiteplusms/dsh-redis/lib'))
       const env = { ...process.env, DSH_HOME: home, DSH_AGENTS_HOME: resolve(home,'agents'), DO_NOT_TRACK: '1' }
       if (!realModel) {
         env.DEEPSEEK_API_KEY = 'keyless-owned-fixture'; env.DEEPSEEK_BASE_URL = 'http://127.0.0.1:1'

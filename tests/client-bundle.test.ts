@@ -42,7 +42,7 @@ it('loads the real browser bundle, retries a failed mount and removes all contri
     TextEncoder, console: { info: vi.fn() },
   })
   if (registration === undefined) throw new Error('Bundle did not register')
-  expect(registration.id).toBe('dsh-redis')
+  expect(registration.id).toBe(require('../package.json').name)
   const client = registration.factory(name => {
     importNames.push(name)
     // Only these modules are guaranteed by the selected DSH browser runtime.

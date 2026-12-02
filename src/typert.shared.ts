@@ -19,7 +19,7 @@ import { isRedisScore } from './redis-score.ts'
 import { MAX_STREAM_MESSAGES, type StreamReadRequest, type StreamReadResult } from './domain.ts'
 import { compareStreamIds, isStreamId, isStreamRange, withinStreamRange } from './stream-id.ts'
 
-export const TYPERT_PACKAGE = 'dsh-redis'
+export const TYPERT_PACKAGE = '@whiteplusms/dsh-redis'
 
 function objectAt(value: unknown, keys: readonly string[]): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new TypeError('Redis RPC: expected object')

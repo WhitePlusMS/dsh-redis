@@ -17,7 +17,7 @@ export function observeReleaseRuntime() {
   const wrapLoad = target => {
     const load = target.load
     const wrapper = function (registration) {
-      if (registration.id === 'dsh-redis') {
+      if (registration.id === '@whiteplusms/dsh-redis') {
         const factory = registration.factory
         registration = { ...registration, factory: function (require, ...rest) {
           const observedRequire = Object.assign(function (name) {

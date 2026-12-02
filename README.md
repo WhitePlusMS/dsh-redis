@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/readme-header.svg" width="100%" alt="DSH Redis — Redis browsing and AI access in DeepSeek Harness">
+  <img src="https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/readme-header.svg" width="100%" alt="DSH Redis — Redis browsing and AI access in DeepSeek Harness">
 </p>
 
 # DSH Redis
@@ -10,43 +10,45 @@ English | [简体中文](README.zh.md)
 
 **Connections · Key explorer · Data preview · Conversation tools · Diagnostics**
 
-Current source **0.1.2** targets **DSH Web 0.2.2-rc.1**. Build and install it with the steps below. The older v0.1.0 package targets DSH 0.2.0-rc.2 and does not include the current additions.
+## Install and update
+
+In DSH Web `0.2.2-rc.1`, open **Plugins → Add plugin**, paste this URL, choose **Install**, then **Enable now**. Open **Redis** in the right sidebar of a conversation.
+
+```text
+https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
+```
+
+Or run one command on the DSH Host with Node.js 24.9+, the DSH CLI and pnpm.
+
+```powershell
+dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
+```
+
+<details>
+<summary>Updates, pinned versions and rollback</summary>
+
+The stable URL follows the latest release. To update an installed copy, install again and restart the same DSH profile. When upgrading from 0.1.2 or earlier, run `dsh plugin --profile web remove dsh-redis` first. Your saved connection profiles carry over.
+
+To pin **0.1.3**, use the command below. To roll back, choose the versioned package from [Releases](https://github.com/WhitePlusMS/dsh-redis/releases) and check its `SHA256SUMS.txt`. Remove `@whiteplusms/dsh-redis` first when returning to 0.1.2.
+
+```powershell
+dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/download/v0.1.3/dsh-redis-0.1.3.tgz
+```
+
+</details>
 
 [Install](#install-and-update) · [First use](#first-use) · [Work in conversation](#work-in-conversation) · [Features](#features) · [Requirements](#requirements) · [Limits](#data-and-limits) · [FAQ](#faq)
 
-[![Hash table with same-screen field and value previews](assets/readme/hash-workbench-dark.jpg)](assets/readme/hash-workbench-dark.jpg)
+![Connect to Redis and inspect a Hash, List and Stream in DSH](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-workspace.gif)
 
-*Recorded on 2026-10-19 in DSH Web `0.2.0-rc.2`, using isolated fixture data. This is an existing six-type viewer capture, not a new acceptance run for this documentation revision.*
+[Connection settings](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-connection.png) · [Hash fields](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-hash.png) · [List elements](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-list.png) · [Stream messages](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-stream.png)
 
 - **Connect and organize:** connect to standalone Redis with ACL and TLS, and save named connection profiles.
 - **Explore your data:** navigate DBs and Keys in a tree or list, then inspect String, Hash, List, Set, ZSet and Stream values.
 - **Work in conversation:** ask about a Key or selection, find matching Keys, inspect diagnostics and make supported updates.
 - **Make the workspace yours:** use the sidebar or expanded view, choose a light or dark theme, and switch between English and Chinese.
 
-![Manually connect Redis, browse DB and Keys, inspect the selected row, then ask in the same DSH conversation](assets/readme/readme-flow.svg)
-
-## Install and update
-
-The planned stable market URL is `https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz`. The repository is public, but the current v0.1.2 Release does not yet contain the fixed asset. Register the URL with the market only after a formal Release provides and verifies it. The fixed URL does not automatically update an installed plugin. Keep the versioned archive and checksum for rollback.
-
-Download `dsh-redis-0.1.2.tgz` and `SHA256SUMS.txt` from the [v0.1.2 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.2), verify the checksum, place the archive on the DSH Host, and run `dsh plugin --profile web add <archive-path>`.
-
-Alternatively, build the same version from source:
-
-Version `0.1.2` targets DSH Web `0.2.2-rc.1`. Build and install from source in PowerShell on the DSH Host. Git, Node.js 24.9 or later and pnpm are required:
-
-```powershell
-git clone https://github.com/WhitePlusMS/dsh-redis.git
-cd dsh-redis
-pnpm install --frozen-lockfile
-New-Item -ItemType Directory -Force .release | Out-Null
-pnpm pack --pack-destination .release
-$packageForInstall = (Resolve-Path -LiteralPath '.release/dsh-redis-0.1.2.tgz').Path
-dsh plugin --profile web add $packageForInstall
-dsh plugin --profile web list dsh-redis
-```
-
-The pack command runs type checking, build and tests. Keep the archive at that path while the profile references it, and restart the same DSH profile if needed. The earlier [0.1.0 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.0) targets DSH 0.2.0-rc.2; do not use it with 0.2.2-rc.1.
+![Manually connect Redis, browse DB and Keys, inspect the selected row, then ask in the same DSH conversation](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/readme-flow.svg)
 
 ## First use
 
@@ -98,11 +100,7 @@ For the update example, enable **Plugin info → Enable AI writes** and provide 
 | ZSet | Member/score table, range or scan, selected member preview |
 | Stream | Message table, ordered field/value pairs and selected pair previews; duplicate field names remain distinct |
 
-The compact Stream layout uses the same row-selection workflow:
-
-![Stream messages and field details in the narrow DSH sidebar](assets/readme/stream-sidebar-dark.jpg)
-
-*Recorded on 2026-10-19 with isolated fixture data; the Redis sidebar is approximately 464 px wide. The surrounding DSH workspace is part of the native capture.*
+![Stream messages and field details](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-stream.png)
 
 </details>
 
@@ -161,7 +159,7 @@ A missing style node and oversized icons were observed once during native testin
 In DSH, uninstall **dsh-redis** from **Plugins**, or stop the target profile as required and run:
 
 ```powershell
-dsh plugin --profile web remove dsh-redis
+dsh plugin --profile web remove @whiteplusms/dsh-redis
 ```
 
 Reload/restart that same profile when required. Uninstalling retains saved connection profiles and DSH conversation history; settings cleanup is a separate operation.
@@ -174,7 +172,7 @@ Check that the tag and `.tgz` asset exist, and that the DSH Host can reach GitHu
 
 **Can I install GitHub's Source code archive instead?**
 
-The current Git tree omits `lib/`, while the package entry points require it. Use the built Release `.tgz`, or build a local package as shown above. A source tag alone does not make a loadable Redis package.
+The current Git tree omits `lib/`, while the package entry points require it. Use the built Release `.tgz`. A source tag alone does not make a loadable Redis package.
 
 **Why does `cannot resolve profile bundle "dsh-redis"` appear?**
 

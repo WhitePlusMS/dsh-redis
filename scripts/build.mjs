@@ -16,7 +16,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 const SRC = resolve(ROOT, 'src')
 const LIB = resolve(ROOT, 'lib')
 const CLIENT_ENTRY = resolve(SRC, 'client', 'index.ts')
-const CLIENT_ID = 'dsh-redis'
+const CLIENT_ID = require('../package.json').name
 
 // TypeScript rewrites runtime imports. Its declarations still use source
 // suffixes, so normalize emitted module specifiers before packaging.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/readme-header.svg" width="100%" alt="DSH Redis — 在 DeepSeek Harness 中查看 Redis 和使用 AI 读写">
+  <img src="https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/readme-header.svg" width="100%" alt="DSH Redis — 在 DeepSeek Harness 中查看 Redis 和使用 AI 读写">
 </p>
 
 # DSH Redis
@@ -10,43 +10,45 @@
 
 **连接管理 · Key 浏览 · 数据预览 · 对话工具 · 诊断信息**
 
-当前源码 **0.1.2** 适配 **DSH Web 0.2.2-rc.1**。按下方步骤构建安装；旧版 v0.1.0 面向 DSH 0.2.0-rc.2，不包含当前新增能力。
+## 安装与更新
+
+适用于 DSH Web `0.2.2-rc.1`。打开 **插件 → 添加插件**，粘贴下面的地址，点击**安装**并选择**立即启用**。回到对话，在右侧栏打开 **Redis**。
+
+```text
+https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
+```
+
+也可以在 DSH Host 终端执行这一条命令（需要 Node.js 24.9+、DSH CLI 和 pnpm）。
+
+```powershell
+dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz
+```
+
+<details>
+<summary>升级、指定版本与回退</summary>
+
+固定地址始终指向最新正式版。升级时重新安装并重启同一个 DSH profile。已安装的插件不会自动升级。从 0.1.2 或更早版本升级时，先运行 `dsh plugin --profile web remove dsh-redis` 再安装新版。已保存的连接资料会保留。
+
+要固定到 **0.1.3**，执行下面的命令。回退时从[发布列表](https://github.com/WhitePlusMS/dsh-redis/releases)选取目标版本的成品包，校验值见同页的 `SHA256SUMS.txt`。回到 0.1.2 时先移除 `@whiteplusms/dsh-redis`。
+
+```powershell
+dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-redis/releases/download/v0.1.3/dsh-redis-0.1.3.tgz
+```
+
+</details>
 
 [安装](#安装与更新) · [开始使用](#开始使用) · [对话中使用](#对话中使用) · [功能](#功能) · [环境要求](#环境要求) · [使用边界](#数据与边界) · [常见问题](#常见问题)
 
-[![Hash 表格与同屏字段、值预览](assets/readme/hash-workbench-dark.jpg)](assets/readme/hash-workbench-dark.jpg)
+![在 DSH 中配置连接并浏览 Hash、List 和 Stream](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-workspace.gif)
 
-*截图记录于 2026-10-19，宿主为 DSH Web `0.2.0-rc.2`，使用隔离测试数据。复用已验收的六类型查看器截图，不冒充本次文档修订重新执行的验收。*
+[连接配置](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-connection.png) · [Hash 字段](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-hash.png) · [List 元素](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-list.png) · [Stream 消息](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-stream.png)
 
 - **连接与整理**：连接单机 Redis，支持 ACL、TLS 和命名连接资料。
 - **浏览数据**：通过目录树或列表查看 DB 和 Key，浏览 String、Hash、List、Set、ZSet 和 Stream。
 - **对话中操作**：围绕指定 Key 或当前选中项提问、查找数据、查看诊断信息和执行支持的更新。
 - **适应工作习惯**：在侧栏或展开工作区中操作，切换明暗主题和中英文界面。
 
-![手动连接 Redis，浏览 DB 和 Key，查看选中行，再在同一 DSH 对话里提问](assets/readme/readme-flow.svg)
-
-## 安装与更新
-
-规划中的市场固定地址为 `https://github.com/WhitePlusMS/dsh-redis/releases/latest/download/dsh-redis.tgz`。仓库已公开，但当前 v0.1.2 Release 尚未提供固定附件；须等正式 Release 提供并验证该附件后再向市场登记。固定地址不会自动升级已安装插件；请保留版本化安装包和校验文件以便回退。
-
-从 [v0.1.2 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.2) 下载 `dsh-redis-0.1.2.tgz` 和 `SHA256SUMS.txt`，核对校验值后，将安装包放到 DSH Host，用 `dsh plugin --profile web add <安装包绝对路径>` 安装。
-
-也可以从源码构建：
-
-当前源码版本 `0.1.2` 适配 DSH Web `0.2.2-rc.1`。以下步骤在 DSH Host 的 PowerShell 中从源码构建并安装；需要 Git、Node.js 24.9 及以上版本和 pnpm：
-
-```powershell
-git clone https://github.com/WhitePlusMS/dsh-redis.git
-cd dsh-redis
-pnpm install --frozen-lockfile
-New-Item -ItemType Directory -Force .release | Out-Null
-pnpm pack --pack-destination .release
-$packageForInstall = (Resolve-Path -LiteralPath '.release/dsh-redis-0.1.2.tgz').Path
-dsh plugin --profile web add $packageForInstall
-dsh plugin --profile web list dsh-redis
-```
-
-打包命令会执行类型检查、构建和测试。profile 引用该归档期间请保留文件；需要时重启同一个 DSH profile。此前的 [0.1.0 Release](https://github.com/WhitePlusMS/dsh-redis/releases/tag/v0.1.0) 面向 DSH 0.2.0-rc.2，不适用于 0.2.2-rc.1。
+![手动连接 Redis，浏览 DB 和 Key，查看选中行，再在同一 DSH 对话里提问](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/readme-flow.svg)
 
 ## 开始使用
 
@@ -98,11 +100,7 @@ dsh plugin --profile web list dsh-redis
 | ZSet | 成员/分数表格，范围或扫描，选中成员预览 |
 | Stream | 消息表格、有序字段对、字段与值预览；同名字段保留独立身份 |
 
-窄栏中的 Stream 同样通过选行直接查看：
-
-![DSH 窄侧栏中的 Stream 消息与字段详情](assets/readme/stream-sidebar-dark.jpg)
-
-*截图记录于 2026-10-19，使用隔离测试数据，Redis 侧栏宽约 464 px；周围 DSH 工作区属于原生截图的一部分。*
+![Stream 消息与字段详情](https://raw.githubusercontent.com/WhitePlusMS/dsh-redis/6f2bb22152465ad66192c63a906f296cb5f9901c/assets/readme/redis-stream.png)
 
 </details>
 
@@ -161,7 +159,7 @@ DSH 会话历史可以保留完整提案，包括准备工具结果和执行工�
 在 DSH 的**插件**页面卸载 **dsh-redis**；或按要求停止目标 profile 后执行：
 
 ```powershell
-dsh plugin --profile web remove dsh-redis
+dsh plugin --profile web remove @whiteplusms/dsh-redis
 ```
 
 需要时重载或重启同一个 profile。卸载会保留连接资料和 DSH 对话历史；清理已保存资料是另一个操作。
@@ -174,7 +172,7 @@ dsh plugin --profile web remove dsh-redis
 
 **可以安装 GitHub 的 Source code 源码归档吗？**
 
-当前 Git 树不包含 `lib/`，包入口却需要这些构建产物。使用 Release 成品 `.tgz`，或按上文构建本地包；仅创建源码 tag 不会得到可加载的 Redis 安装包。
+当前 Git 树不包含 `lib/`，包入口却需要这些构建产物。使用 Release 成品 `.tgz`；仅创建源码 tag 不会得到可加载的 Redis 安装包。
 
 **为什么提示 `cannot resolve profile bundle "dsh-redis"`？**
 

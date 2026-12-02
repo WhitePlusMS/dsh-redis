@@ -39,14 +39,15 @@ jobs:
           version="$(node -p "require('./package.json').version")"
           test "$RELEASE_TAG" = "v$version"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
-          mkdir -p .release "$DSH_HOME"
+          mkdir -p .release .scratch/runtime "$DSH_HOME"
           # prepack runs the existing typecheck, build and complete tests.
           pnpm pack --pack-destination .release
           archive="$PWD/.release/dsh-redis-$version.tgz"
+          mv ".release/whiteplusms-dsh-redis-$version.tgz" "$archive"
           dsh plugin --profile web add "$archive" --ignore-scripts
           dsh --profile web --dump-config > "$RUNNER_TEMP/dsh-config.yml"
           grep -q 'ui-redis' "$RUNNER_TEMP/dsh-config.yml"
-          node scripts/verify-release-package.mjs --archive "$archive" --installed "$DSH_HOME/profiles/web/node_modules/dsh-redis" --output "$RUNNER_TEMP/package-verification.json"
+          node scripts/verify-release-package.mjs --archive "$archive" --installed "$DSH_HOME/profiles/web/node_modules/@whiteplusms/dsh-redis" --output "$RUNNER_TEMP/package-verification.json"
           stat -c 'Package size: %s bytes' "$archive"
       - name: Publish and verify assets
         env:
@@ -84,3 +85,12 @@ jobs:
               echo "Repository is $visibility: anonymous market URL cannot be verified."
             fi
           fi
+
+  npm:
+    needs: release
+    if: ${{ !contains(inputs.tag, '-') }}
+    uses: ./.github/workflows/npm.yml
+    with:
+      tag: ${{ inputs.tag }}
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
