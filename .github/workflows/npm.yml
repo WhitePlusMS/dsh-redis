@@ -7,8 +7,13 @@ on:
         description: Published stable Release tag (for example v0.1.3)
         required: true
         type: string
+      github_packages:
+        description: Also publish this archive to GitHub Packages
+        type: boolean
+        default: false
 permissions:
   contents: read
+  packages: write
   id-token: write
 
 jobs:
@@ -41,3 +46,21 @@ jobs:
             npm publish "./$asset" --access public --ignore-scripts
           fi
           test "$(npm view "$name@$version" dist.shasum --prefer-online)" = "$digest"
+      - name: Publish the same archive to GitHub Packages
+        if: inputs.github_packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          registry=https://npm.pkg.github.com
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/github.npmrc"
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/github.npmrc"
+          version="${RELEASE_TAG#v}"
+          archive="dsh-redis-$version.tgz"
+          spec="@whiteplusms/dsh-redis@$version"
+          digest="$(sha1sum "$archive" | cut -d' ' -f1)"
+          if [[ "$(npm view "$spec" dist.shasum --registry="$registry" 2>/dev/null || true)" != "$digest" ]]; then
+            npm publish "./$archive" --registry="$registry" --ignore-scripts
+          fi
+          test "$(npm view "$spec" dist.shasum --registry="$registry" --prefer-online)" = "$digest"
